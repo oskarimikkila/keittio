@@ -12,7 +12,6 @@
 @media(max-width:520px){.quick{grid-template-columns:1fr 1fr}.quick label{min-width:0}.quick label:last-child{grid-column:1/-1}.item{gap:5px;padding:6px;font-size:12px}.chip{min-width:23px;width:23px}}
 .quick.hw{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:-3px}.quick.hw label:last-child{grid-column:auto}.quick.hw select:disabled{opacity:1;color:#696862;background:#eeede7}
 #pullHint{margin:0 0 10px}.pullrow{display:flex;align-items:center;gap:8px;margin:6px 0}.pullrow select{flex:1;min-width:0;width:100%;font-size:13px}.pullrow label{min-width:61px}
-.asp{display:flex;width:100%;text-align:left;align-items:center;gap:12px;padding:13px;border:1px solid #c9c8bc;background:linear-gradient(112deg,#e1e3dd,#f5f0e7);color:#243d36}.asp strong{letter-spacing:.07em}.asp small{display:block;font-weight:400;margin-top:3px}.asp b{font-size:12px;min-width:74px;text-align:right}.asp[aria-pressed=true]{border:2px solid #295d4e}
 :is([data-k=upper],[data-k=lower])[data-v="13"] .chip{outline:1px solid #0003;outline-offset:-3px}
 [data-k=floor][data-v="1"] .chip{background:repeating-linear-gradient(45deg,#86624a 0 5px,#9b785e 5px 10px)!important}
 </style>
@@ -39,7 +38,6 @@ const colors=[['VOXTORP','Matta valkoinen','#f4f3ef'],['VEDDINGE','Valkoinen','#
 const tops=[['KARLBY','Tammi · viilu','#c79868'],['SÄLJAN','Tammikuvio','#d4b68c'],['SÄLJAN','Vaalea kivi','#e1dfd7'],['EKBACKEN','Harmaanbeige kivi','#b7ab9c'],['Nykyinen','Tumma taso','#574233'],['EKBACKEN','Valkoinen marmorikuvio','#f2f1ef']]
 const walls=[['Laatta','Matta 30 × 60','#f3f1eb'],['SIBBARP','Kiiltävä valkoinen','#fafafa'],['SIBBARP','Harmaanbeige kivi','#b9ac9c'],['Nykyinen','Vaalea lasi','#b5c8bf'],['Lämmin harmaa','Valkoinen 15 cm suoja','#b5a699']]
 const floors=[['Nykyinen','Vaalea puu','#d6c7b5'],['Kalanruoto','Ruskea tammi · arvio','#87634b']]
-const aspStyle={upper:13,lower:13,top:5,wall:4,floor:1,upperPull:4,lowerPull:4,decor:1}
 
 const original={mask:15,upper:0,lower:0,top:0,wall:0,floor:0,decor:0,extra:10,hinges:false,oven:0,upperPull:0,lowerPull:0,edits:{}}
 const fresh=()=>[structuredClone(original),{...structuredClone(original),lower:3,top:2,mask:7}]
@@ -481,9 +479,6 @@ function panel(){
  }).join('')+'</div>'}
  function toggle(k,val,title,note,on){html+='<button role="switch" aria-checked="'+on+'" class="switch" data-k="'+k+'" data-v="'+val+'"><span>'+title+'<small>'+note+'</small><span class="pill">'+(on?'Poista ':'Lisää ')+delta({[k]:val})+'</span></span><i class="toggle"></i></button>'}
  if(mode===0){
- const chosen=Object.entries(aspStyle).every(([k,n])=>p[k]===n)
- html+='<button type="button" class="asp" id="asp" aria-pressed="'+chosen+'"><span><strong>ASPUDDEN</strong><small>Vaaleanharmaa kehys, vaalea taso ja kalanruotolattia</small></span><b>'+(chosen?'✓ Valittu':'Kokeile '+delta(aspStyle))+'</b></button>'
- html+='<p class="note">Kaappijako ja laitteet säilyvät. Hintaan sisältyy yksi 40 € koristepääty. Yläviiste peittää sen kuvassa.</p>'
  html+='<p class="note" style="margin-bottom:13px">Hintaero sisältää myös varauksen. Valinnat koskevat suunnitelmaa '+letter(active)+'.</p>'
  cards('Yläkaapit','upper',colors);cards('Alakaapit','lower',colors)
  html+='<h3>Vetimet · BAGGANÄS</h3>'
@@ -514,7 +509,6 @@ function panel(){
  }
  html+='<div class="sep"><button class="textbtn" id="restart">Palauta suunnitelman '+letter(active)+' lähtövalinnat</button></div>'
  $('panel').innerHTML=html
- if($('asp'))$('asp').onclick=()=>{Object.assign(p,aspStyle);refresh();if(innerWidth<=860)$('pic').scrollIntoView({block:'start'})}
  for(const el of $('panel').querySelectorAll('[data-pull]'))el.onchange=()=>{p[el.dataset.pull]=+el.value;refresh()}
  for(let b of $('panel').querySelectorAll('[data-k]'))b.onclick=()=>{let {k,v}=b.dataset;p[k]=k==='hinges'?v==='true':+v;refresh();let target=document.querySelector('[data-k="'+k+'"][aria-pressed=true]');if(target)target.focus({preventScroll:true})}
  $('restart').onclick=reset
