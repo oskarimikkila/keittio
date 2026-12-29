@@ -35,7 +35,7 @@ const data={"g":[["Nykyisten yläkaappien etupinnat",[["Etusarja 80 × 40",2,44,
 const $=id=>document.getElementById(id), num=v=>v.toLocaleString('fi-FI',{minimumFractionDigits:2,maximumFractionDigits:2}),euro=v=>num(v)+' €',round=v=>Math.round(v).toLocaleString('fi-FI')+' €',letter=i=>i?'B':'A'
 const colors=[['VOXTORP','Matta valkoinen','#f4f3ef'],['VEDDINGE','Valkoinen','#f8f8f5'],['VOXTORP','Tummanharmaa','#535659'],['NICKEBO','Harmaanvihreä','#819182'],['HAVSTORP','Ruskeanbeige','#b39b82'],['HAVSTORP','Syvänvihreä','#385648'],['NICKEBO','Antrasiitti','#383a3c'],['SINARP','Ruskea tammiviilu','#594237'],
  ['LERHYTTAN','Vaaleanharmaa','#c9c9c6'],['SINARP','Tammiviilu','#ba9463'],
- ['STENSUND','Valkoinen','#f4f2e9'],['HAVSTORP','Vaaleanharmaa','#d5d4d0'],['HAVSTORP','Beige','#d6c6ad'],['ASPUDDEN','Vaaleanharmaa · ohut kehys','#d9dad4']]
+ ['STENSUND','Valkoinen','#f4f2e9'],['HAVSTORP','Vaaleanharmaa','#d5d4d0'],['HAVSTORP','Beige','#d6c6ad'],['ASPUDDEN','Vaaleanharmaa · ohut kehys','#d7d7d7']]
 const tops=[['KARLBY','Tammi · viilu','#c79868'],['SÄLJAN','Tammikuvio','#d4b68c'],['SÄLJAN','Vaalea kivi','#e1dfd7'],['EKBACKEN','Harmaanbeige kivi','#b7ab9c'],['Nykyinen','Tumma taso','#574233'],['EKBACKEN','Valkoinen marmorikuvio','#f2f1ef']]
 const walls=[['Laatta','Matta 30 × 60','#f3f1eb'],['SIBBARP','Kiiltävä valkoinen','#fafafa'],['SIBBARP','Harmaanbeige kivi','#b9ac9c'],['Nykyinen','Vaalea lasi','#b5c8bf'],['Lämmin harmaa','Valkoinen 15 cm suoja','#b5a699']]
 const floors=[['Nykyinen','Vaalea puu','#d6c7b5'],['Kalanruoto','Ruskea tammi · arvio','#87634b']]
@@ -178,7 +178,8 @@ function cost(p){
  let sum=out.reduce((s,x)=>s+x.t,0);return {out,sum,reserve:sum*p.extra/100,total:sum*(1+p.extra/100)}
 }
 const assets=[["kuvat/0-0.png", "kuvat/0-1.png"], ["kuvat/1-0.png", "kuvat/1-1.png"], ["kuvat/2-0.png", "kuvat/2-1.png"], ["kuvat/3-0.png", "kuvat/3-1.png"], ["kuvat/4-0.png", "kuvat/4-1.png"], ["kuvat/5-0.png", "kuvat/5-1.png"], ["kuvat/6-0.png", "kuvat/6-1.png"], ["kuvat/7-0.png", "kuvat/7-1.png"], ["kuvat/8-0.png", "kuvat/8-1.png"], ["kuvat/9-0.png", "kuvat/9-1.png"], ["kuvat/10-0.png", "kuvat/10-1.png"], ["kuvat/11-0.png", "kuvat/11-1.png"], ["kuvat/12-0.png", "kuvat/12-1.png"], ["kuvat/13-0.png", "kuvat/13-1.png"], ["kuvat/14-0.png", "kuvat/14-1.png"], ["kuvat/15-0.png", "kuvat/15-1.png"], ["kuvat/16-0.png", "kuvat/16-1.png"], ["kuvat/17-0.png", "kuvat/17-1.png"], ["kuvat/18-0.png", "kuvat/18-1.png"], ["kuvat/19-0.png", "kuvat/19-1.png"], ["kuvat/20-0.png", "kuvat/20-1.png"], ["kuvat/21-0.png", "kuvat/21-1.png"], ["kuvat/22-0.png", "kuvat/22-1.png"], ["kuvat/23-0.png", "kuvat/23-1.png"], ["kuvat/24-0.png", "kuvat/24-1.png"], ["kuvat/25-0.png", "kuvat/25-1.png"], ["kuvat/26-0.png", "kuvat/26-1.png"], ["kuvat/27-0.png", "kuvat/27-1.png"], ["kuvat/28-0.png", "kuvat/28-1.png"], ["kuvat/29-0.png", "kuvat/29-1.png"], ["kuvat/30-0.png", "kuvat/30-1.png"], ["kuvat/31-0.png", "kuvat/31-1.png"]]
-const factors=[[1,1,1],[1.02,1.02,1.03],[.371,.387,.411],[.606,.676,.62],[.81,.735,.64],[.298,.422,.352],[.276,.282,.294],[.426,.334,.298],[.797,.807,.816],[.877,.748,.55],[.993,.982,.944],[.867,.866,.856],[.88,.816,.717],[.897,.917,.916]]
+// ASPUDDEN light grey (IKEA reference NCS S 2500-N) keeps the rendered light temperature.
+const factors=[[1,1,1],[1.02,1.02,1.03],[.371,.387,.411],[.606,.676,.62],[.81,.735,.64],[.298,.422,.352],[.276,.282,.294],[.426,.334,.298],[.797,.807,.816],[.877,.748,.55],[.993,.982,.944],[.867,.866,.856],[.88,.816,.717],[.919,.919,.919]]
 const topf=[[1,1,1],[1.025,1.096,1.14],[1.126,1.277,1.51],[.92,1.01,1.18],[.491,.429,.373],[1.2,1.2,1.2]],wallf=[[1,1,1],[1.036,1.044,1.055],[.78,.75,.70],[.80,.91,.875],[.818,.785,.76]]
 const W=2380,H=1740,scale=W/1190
 const cache=new Map()
